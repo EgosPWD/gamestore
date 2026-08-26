@@ -34,6 +34,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Link href="/videojuegos" className="hover:text-gray-300 transition-colors">
                 Videojuegos
               </Link>
+              <Link href="/clientes" className="hover:text-gray-300 transition-colors">
+                Clientes
+              </Link>
             </div>
           </nav>
         </header>
