@@ -5,6 +5,15 @@ import Card from '@/components/ui/Card'
 import Badge from '@/components/ui/Badge'
 import DevolverButton from '@/components/alquileres/DevolverButton'
 
+const INT4_MAX = 2147483647
+
+function validateId(idRaw: string): number | null {
+  if (!/^\d+$/.test(idRaw)) return null
+  const id = Number(idRaw)
+  if (!Number.isSafeInteger(id) || id <= 0 || id > INT4_MAX) return null
+  return id
+}
+
 interface Props {
   params: Promise<{ id: string }>
 }
@@ -12,11 +21,11 @@ interface Props {
 export default async function AlquilerDetallePage({ params }: Props) {
   const { id } = await params
 
-  if (!/^\d+$/.test(id)) {
+  const alquilerId = validateId(id)
+
+  if (alquilerId === null) {
     notFound()
   }
-
-  const alquilerId = Number(id)
 
   const alquiler = await prisma.alquiler.findUnique({
     where: { id: alquilerId },
