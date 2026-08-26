@@ -32,13 +32,13 @@ export default async function AlquileresPage() {
             <table className="w-full text-sm text-left">
               <thead className="bg-slate-900/50 border-b border-slate-800">
                 <tr>
-                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-500">ID</th>
-                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-500">Cliente</th>
-                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-500">Videojuego</th>
-                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-500">Fecha Alquiler</th>
-                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-500">Fecha Devolución</th>
-                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-500">Estado</th>
-                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-500">Acciones</th>
+                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-400">ID</th>
+                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-400">Cliente</th>
+                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-400">Videojuego</th>
+                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-400">Fecha Alquiler</th>
+                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-400">Fecha Devolución</th>
+                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-400">Estado</th>
+                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-400">Acciones</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-800">

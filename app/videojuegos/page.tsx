@@ -30,14 +30,14 @@ export default async function VideojuegosPage() {
             <table className="w-full text-sm text-left">
               <thead className="bg-slate-900/50 border-b border-slate-800">
                 <tr>
-                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-500">ID</th>
-                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-500">Título</th>
-                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-500">Género</th>
-                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-500">Plataforma</th>
-                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-500">Año</th>
-                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-500">Precio</th>
-                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-500">Stock</th>
-                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-500">Acciones</th>
+                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-400">ID</th>
+                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-400">Título</th>
+                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-400">Género</th>
+                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-400">Plataforma</th>
+                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-400">Año</th>
+                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-400">Precio</th>
+                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-400">Stock</th>
+                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-400">Acciones</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-800">
