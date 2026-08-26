@@ -36,6 +36,9 @@ model Alquiler {
   estado          EstadoAlquiler @default(ACTIVO)
   cliente         Cliente        @relation(fields: [clienteId], references: [id])
   videojuego      Videojuego     @relation(fields: [videojuegoId], references: [id])
+
+  @@index([clienteId])
+  @@index([videojuegoId])
 }
 
 enum EstadoAlquiler {

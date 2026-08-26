@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import { prisma } from '@/lib/prisma'
 import Card from '@/components/ui/Card'
-import Button from '@/components/ui/Button'
 import DeleteButton from '@/components/videojuegos/DeleteButton'
 
 export default async function VideojuegosPage() {
@@ -13,8 +12,11 @@ export default async function VideojuegosPage() {
     <div className="flex flex-col gap-6">
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold">Videojuegos</h1>
-        <Link href="/videojuegos/nuevo">
-          <Button variant="primary">Nuevo Videojuego</Button>
+        <Link
+          href="/videojuegos/nuevo"
+          className="inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium bg-blue-600 text-white hover:bg-blue-700 transition-colors"
+        >
+          Nuevo Videojuego
         </Link>
       </div>
 

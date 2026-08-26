@@ -2,7 +2,6 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { prisma } from '@/lib/prisma'
 import Card from '@/components/ui/Card'
-import Button from '@/components/ui/Button'
 import DeleteButton from '@/components/videojuegos/DeleteButton'
 
 interface Props {
@@ -11,11 +10,12 @@ interface Props {
 
 export default async function VideojuegoDetallePage({ params }: Props) {
   const { id } = await params
-  const videojuegoId = parseInt(id, 10)
 
-  if (isNaN(videojuegoId)) {
+  if (!/^\d+$/.test(id)) {
     notFound()
   }
+
+  const videojuegoId = Number(id)
 
   const videojuego = await prisma.videojuego.findUnique({
     where: { id: videojuegoId },
@@ -29,10 +29,11 @@ export default async function VideojuegoDetallePage({ params }: Props) {
     <div className="flex flex-col gap-6">
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold">{videojuego.titulo}</h1>
-        <Link href="/videojuegos">
-          <Button variant="secondary" type="button">
-            Volver
-          </Button>
+        <Link
+          href="/videojuegos"
+          className="inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium bg-gray-200 text-gray-800 hover:bg-gray-300 transition-colors"
+        >
+          Volver
         </Link>
       </div>
 
@@ -62,10 +63,11 @@ export default async function VideojuegoDetallePage({ params }: Props) {
         </div>
 
         <div className="mt-6 flex gap-3">
-          <Link href={`/videojuegos/${videojuego.id}/editar`}>
-            <Button variant="primary" type="button">
-              Editar
-            </Button>
+          <Link
+            href={`/videojuegos/${videojuego.id}/editar`}
+            className="inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium bg-blue-600 text-white hover:bg-blue-700 transition-colors"
+          >
+            Editar
           </Link>
           <DeleteButton id={videojuego.id} />
         </div>

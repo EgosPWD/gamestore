@@ -1,5 +1,6 @@
 'use server'
 
+import { Prisma } from '@prisma/client'
 import { prisma } from '@/lib/prisma'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
@@ -31,8 +32,8 @@ function validateVideojuego(formData: FormData) {
   }
 
   const precio = precioRaw !== null && precioRaw !== '' ? Number(precioRaw) : NaN
-  if (precioRaw === null || precioRaw === '' || isNaN(precio)) {
-    errors.precio = 'El precio debe ser un número.'
+  if (precioRaw === null || precioRaw === '' || isNaN(precio) || !Number.isFinite(precio)) {
+    errors.precio = 'El precio debe ser un número válido.'
   } else if (precio < 0) {
     errors.precio = 'El precio debe ser mayor o igual a 0.'
   }
@@ -70,7 +71,14 @@ export async function createVideojuego(
   const { data, errors } = validateVideojuego(formData)
   if (errors) return { errors }
 
-  await prisma.videojuego.create({ data: data! })
+  try {
+    await prisma.videojuego.create({ data: data! })
+  } catch (error) {
+    if (error instanceof Prisma.PrismaClientKnownRequestError) {
+      return { error: `Error de base de datos: ${error.message}` }
+    }
+    return { error: 'Ocurrió un error inesperado al crear el videojuego.' }
+  }
 
   revalidatePath('/videojuegos')
   redirect('/videojuegos')
@@ -89,9 +97,20 @@ export async function updateVideojuego(
   const { data, errors } = validateVideojuego(formData)
   if (errors) return { errors }
 
-  await prisma.videojuego.update({ where: { id }, data: data! })
+  try {
+    await prisma.videojuego.update({ where: { id }, data: data! })
+  } catch (error) {
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2025') {
+      return { error: 'Videojuego no encontrado.' }
+    }
+    if (error instanceof Prisma.PrismaClientKnownRequestError) {
+      return { error: `Error de base de datos: ${error.message}` }
+    }
+    return { error: 'Ocurrió un error inesperado al actualizar el videojuego.' }
+  }
 
   revalidatePath('/videojuegos')
+  revalidatePath(`/videojuegos/${id}`)
   redirect('/videojuegos')
 }
 
@@ -110,7 +129,18 @@ export async function deleteVideojuego(
     return { error: 'No se puede eliminar el videojuego porque tiene alquileres asociados.' }
   }
 
-  await prisma.videojuego.delete({ where: { id } })
+  try {
+    await prisma.videojuego.delete({ where: { id } })
+  } catch (error) {
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2025') {
+      return { error: 'Videojuego no encontrado.' }
+    }
+    if (error instanceof Prisma.PrismaClientKnownRequestError) {
+      return { error: `Error de base de datos: ${error.message}` }
+    }
+    return { error: 'Ocurrió un error inesperado al eliminar el videojuego.' }
+  }
+
   revalidatePath('/videojuegos')
   redirect('/videojuegos')
 }
