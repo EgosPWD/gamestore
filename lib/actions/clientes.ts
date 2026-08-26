@@ -74,10 +74,9 @@ export async function updateCliente(
   formData: FormData
 ): Promise<ActionState> {
   const idRaw = formData.get('id') as string | null
-  if (!idRaw) return { error: 'ID no válido.' }
+  if (!idRaw || !/^\d+$/.test(idRaw)) return { error: 'ID no válido.' }
 
   const id = Number(idRaw)
-  if (isNaN(id)) return { error: 'ID no válido.' }
 
   const { data, errors } = validateCliente(formData)
   if (errors) return { errors }
@@ -112,21 +111,25 @@ export async function deleteCliente(
   formData: FormData
 ): Promise<ActionState> {
   const idRaw = formData.get('id') as string | null
-  if (!idRaw) return { error: 'ID no válido.' }
+  if (!idRaw || !/^\d+$/.test(idRaw)) return { error: 'ID no válido.' }
 
   const id = Number(idRaw)
-  if (isNaN(id)) return { error: 'ID no válido.' }
-
-  const count = await prisma.alquiler.count({ where: { clienteId: id } })
-  if (count > 0) {
-    return { error: 'No se puede eliminar el cliente porque tiene alquileres asociados.' }
-  }
 
   try {
+    const count = await prisma.alquiler.count({ where: { clienteId: id } })
+    if (count > 0) {
+      return { error: 'No se puede eliminar el cliente porque tiene alquileres asociados.' }
+    }
+
     await prisma.cliente.delete({ where: { id } })
   } catch (error) {
-    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2025') {
-      return { error: 'Cliente no encontrado.' }
+    if (error instanceof Prisma.PrismaClientKnownRequestError) {
+      if (error.code === 'P2003') {
+        return { error: 'No se puede eliminar el cliente porque tiene alquileres asociados.' }
+      }
+      if (error.code === 'P2025') {
+        return { error: 'Cliente no encontrado.' }
+      }
     }
     return { error: 'Ocurrió un error inesperado al eliminar el cliente.' }
   }
