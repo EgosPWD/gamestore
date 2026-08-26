@@ -1,0 +1,44 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Videojuego {
+  id         Int        @id @default(autoincrement())
+  titulo     String
+  genero     String
+  plataforma String
+  anio       Int
+  precio     Float
+  stock      Int        @default(0)
+  alquileres Alquiler[]
+}
+
+model Cliente {
+  id         Int        @id @default(autoincrement())
+  nombre     String
+  apellido   String
+  email      String     @unique
+  telefono   String?
+  alquileres Alquiler[]
+}
+
+model Alquiler {
+  id              Int            @id @default(autoincrement())
+  clienteId       Int
+  videojuegoId    Int
+  fechaAlquiler   DateTime       @default(now())
+  fechaDevolucion DateTime?
+  estado          EstadoAlquiler @default(ACTIVO)
+  cliente         Cliente        @relation(fields: [clienteId], references: [id])
+  videojuego      Videojuego     @relation(fields: [videojuegoId], references: [id])
+}
+
+enum EstadoAlquiler {
+  ACTIVO
+  DEVUELTO
+}

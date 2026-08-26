@@ -1,0 +1,116 @@
+'use server'
+
+import { prisma } from '@/lib/prisma'
+import { revalidatePath } from 'next/cache'
+import { redirect } from 'next/navigation'
+
+type ActionState = {
+  errors?: Record<string, string>
+  error?: string
+}
+
+function validateVideojuego(formData: FormData) {
+  const titulo = (formData.get('titulo') as string | null)?.trim() ?? ''
+  const genero = (formData.get('genero') as string | null)?.trim() ?? ''
+  const plataforma = (formData.get('plataforma') as string | null)?.trim() ?? ''
+  const anioRaw = formData.get('anio') as string | null
+  const precioRaw = formData.get('precio') as string | null
+  const stockRaw = formData.get('stock') as string | null
+
+  const errors: Record<string, string> = {}
+
+  if (!titulo) errors.titulo = 'El título es obligatorio.'
+  if (!genero) errors.genero = 'El género es obligatorio.'
+  if (!plataforma) errors.plataforma = 'La plataforma es obligatoria.'
+
+  const anio = anioRaw !== null && anioRaw !== '' ? Number(anioRaw) : NaN
+  if (anioRaw === null || anioRaw === '' || isNaN(anio) || !Number.isInteger(anio)) {
+    errors.anio = 'El año debe ser un número entero.'
+  } else if (anio < 1970 || anio > 2030) {
+    errors.anio = 'El año debe estar entre 1970 y 2030.'
+  }
+
+  const precio = precioRaw !== null && precioRaw !== '' ? Number(precioRaw) : NaN
+  if (precioRaw === null || precioRaw === '' || isNaN(precio)) {
+    errors.precio = 'El precio debe ser un número.'
+  } else if (precio < 0) {
+    errors.precio = 'El precio debe ser mayor o igual a 0.'
+  }
+
+  const stock = stockRaw !== null && stockRaw !== '' ? Number(stockRaw) : NaN
+  if (stockRaw === null || stockRaw === '' || isNaN(stock)) {
+    errors.stock = 'El stock debe ser un número.'
+  } else if (!Number.isInteger(stock)) {
+    errors.stock = 'El stock debe ser un número entero.'
+  } else if (stock < 0) {
+    errors.stock = 'El stock debe ser mayor o igual a 0.'
+  }
+
+  if (Object.keys(errors).length > 0) {
+    return { data: null, errors }
+  }
+
+  return {
+    data: {
+      titulo,
+      genero,
+      plataforma,
+      anio: Number(anio),
+      precio: Number(precio),
+      stock: Number(stock),
+    },
+    errors: null,
+  }
+}
+
+export async function createVideojuego(
+  _prevState: ActionState,
+  formData: FormData
+): Promise<ActionState> {
+  const { data, errors } = validateVideojuego(formData)
+  if (errors) return { errors }
+
+  await prisma.videojuego.create({ data: data! })
+
+  revalidatePath('/videojuegos')
+  redirect('/videojuegos')
+}
+
+export async function updateVideojuego(
+  _prevState: ActionState,
+  formData: FormData
+): Promise<ActionState> {
+  const idRaw = formData.get('id') as string | null
+  if (!idRaw) return { error: 'ID no válido.' }
+
+  const id = Number(idRaw)
+  if (isNaN(id)) return { error: 'ID no válido.' }
+
+  const { data, errors } = validateVideojuego(formData)
+  if (errors) return { errors }
+
+  await prisma.videojuego.update({ where: { id }, data: data! })
+
+  revalidatePath('/videojuegos')
+  redirect('/videojuegos')
+}
+
+export async function deleteVideojuego(
+  _prevState: ActionState,
+  formData: FormData
+): Promise<ActionState> {
+  const idRaw = formData.get('id') as string | null
+  if (!idRaw) return { error: 'ID no válido.' }
+
+  const id = Number(idRaw)
+  if (isNaN(id)) return { error: 'ID no válido.' }
+
+  const count = await prisma.alquiler.count({ where: { videojuegoId: id } })
+  if (count > 0) {
+    return { error: 'No se puede eliminar el videojuego porque tiene alquileres asociados.' }
+  }
+
+  await prisma.videojuego.delete({ where: { id } })
+  revalidatePath('/videojuegos')
+  redirect('/videojuegos')
+}
