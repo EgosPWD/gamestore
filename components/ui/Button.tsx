@@ -10,9 +10,9 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variantStyles: Record<Variant, string> = {
-  primary: 'bg-blue-600 text-white hover:bg-blue-700 focus:ring-blue-500',
-  secondary: 'bg-gray-200 text-gray-800 hover:bg-gray-300 focus:ring-gray-500',
-  danger: 'bg-red-600 text-white hover:bg-red-700 focus:ring-red-500',
+  primary: 'bg-blue-600 text-white hover:bg-blue-500 focus:ring-blue-500',
+  secondary: 'bg-slate-800 text-slate-300 hover:bg-slate-700 focus:ring-slate-600',
+  danger: 'bg-red-600/80 text-white hover:bg-red-500 focus:ring-red-500',
 }
 
 export default function Button({
@@ -23,7 +23,7 @@ export default function Button({
   ...props
 }: ButtonProps) {
   const base =
-    'inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none'
+    'inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none'
   const variantClass = variantStyles[variant]
   return (
     <button type={type} className={`${base} ${variantClass} ${className}`} {...props}>

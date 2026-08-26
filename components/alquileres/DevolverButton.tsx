@@ -29,7 +29,7 @@ export default function DevolverButton({ id }: DevolverButtonProps) {
       <Button variant="primary" type="submit" disabled={isPending}>
         {isPending ? 'Devolviendo...' : 'Devolver'}
       </Button>
-      {state?.error && <p className="text-sm text-red-600 mt-1">{state.error}</p>}
+      {state?.error && <p className="text-sm text-red-400 mt-1">{state.error}</p>}
     </form>
   )
 }

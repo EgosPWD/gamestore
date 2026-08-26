@@ -24,13 +24,13 @@ export default async function DashboardPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="text-2xl font-bold">Dashboard</h1>
+      <h1 className="text-2xl font-bold text-slate-100">Dashboard</h1>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         {metricas.map((metrica) => (
           <Link key={metrica.label} href={metrica.href}>
-            <Card className="hover:shadow-md transition-shadow cursor-pointer">
-              <p className="text-sm text-gray-600">{metrica.label}</p>
-              <p className="text-3xl font-bold mt-2">{metrica.value}</p>
+            <Card className="hover:border-slate-700 hover:shadow-md transition-shadow cursor-pointer">
+              <p className="text-sm text-slate-400">{metrica.label}</p>
+              <p className="text-3xl font-bold mt-2 text-slate-100">{metrica.value}</p>
             </Card>
           </Link>
         ))}

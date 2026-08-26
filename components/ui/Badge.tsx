@@ -4,8 +4,8 @@ interface BadgeProps {
 }
 
 const variantStyles: Record<BadgeProps['variant'], string> = {
-  success: 'bg-green-100 text-green-800 border-green-200',
-  neutral: 'bg-gray-100 text-gray-800 border-gray-200',
+  success: 'bg-amber-500/15 text-amber-400 border-amber-500/30',
+  neutral: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30',
 }
 
 export default function Badge({ text, variant }: BadgeProps) {

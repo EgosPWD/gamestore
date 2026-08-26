@@ -39,10 +39,10 @@ export default async function AlquilerDetallePage({ params }: Props) {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold">Alquiler #{alquiler.id}</h1>
+        <h1 className="text-2xl font-bold text-slate-100">Alquiler #{alquiler.id}</h1>
         <Link
           href="/alquileres"
-          className="inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium bg-gray-200 text-gray-800 hover:bg-gray-300 transition-colors"
+          className="inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition-colors"
         >
           Volver
         </Link>
@@ -50,39 +50,39 @@ export default async function AlquilerDetallePage({ params }: Props) {
 
       <Card>
         <div className="flex flex-col gap-3">
-          <p>
-            <span className="font-semibold">ID:</span> {alquiler.id}
+          <p className="text-slate-100">
+            <span className="font-semibold text-slate-400">ID:</span> {alquiler.id}
           </p>
-          <p>
-            <span className="font-semibold">Cliente:</span>{' '}
+          <p className="text-slate-100">
+            <span className="font-semibold text-slate-400">Cliente:</span>{' '}
             <Link
               href={`/clientes/${alquiler.clienteId}`}
-              className="text-blue-600 hover:underline"
+              className="text-blue-400 hover:text-blue-300"
             >
               {alquiler.cliente.nombre} {alquiler.cliente.apellido}
             </Link>
           </p>
-          <p>
-            <span className="font-semibold">Videojuego:</span>{' '}
+          <p className="text-slate-100">
+            <span className="font-semibold text-slate-400">Videojuego:</span>{' '}
             <Link
               href={`/videojuegos/${alquiler.videojuegoId}`}
-              className="text-blue-600 hover:underline"
+              className="text-blue-400 hover:text-blue-300"
             >
               {alquiler.videojuego.titulo}
             </Link>
           </p>
-          <p>
-            <span className="font-semibold">Fecha Alquiler:</span>{' '}
+          <p className="text-slate-100">
+            <span className="font-semibold text-slate-400">Fecha Alquiler:</span>{' '}
             {new Date(alquiler.fechaAlquiler).toLocaleDateString('es-AR')}
           </p>
-          <p>
-            <span className="font-semibold">Fecha Devolución:</span>{' '}
+          <p className="text-slate-100">
+            <span className="font-semibold text-slate-400">Fecha Devolución:</span>{' '}
             {alquiler.fechaDevolucion
               ? new Date(alquiler.fechaDevolucion).toLocaleDateString('es-AR')
               : 'Pendiente'}
           </p>
-          <p className="flex items-center gap-2">
-            <span className="font-semibold">Estado:</span>{' '}
+          <p className="flex items-center gap-2 text-slate-100">
+            <span className="font-semibold text-slate-400">Estado:</span>{' '}
             <Badge
               text={alquiler.estado}
               variant={alquiler.estado === 'ACTIVO' ? 'success' : 'neutral'}
