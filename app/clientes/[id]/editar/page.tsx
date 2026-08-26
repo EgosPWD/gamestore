@@ -4,6 +4,7 @@ import { prisma } from '@/lib/prisma'
 import ClienteForm from '@/components/clientes/ClienteForm'
 import { updateCliente } from '@/lib/actions/clientes'
 import Card from '@/components/ui/Card'
+import { parseSafeIntId } from '@/lib/utils'
 
 interface Props {
   params: Promise<{ id: string }>
@@ -11,12 +12,11 @@ interface Props {
 
 export default async function EditarClientePage({ params }: Props) {
   const { id } = await params
+  const clienteId = parseSafeIntId(id)
 
-  if (!/^\d+$/.test(id)) {
+  if (clienteId === null) {
     notFound()
   }
-
-  const clienteId = Number(id)
 
   const cliente = await prisma.cliente.findUnique({
     where: { id: clienteId },

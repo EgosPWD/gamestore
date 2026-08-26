@@ -4,17 +4,27 @@ import { Prisma } from '@prisma/client'
 import { prisma } from '@/lib/prisma'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
+import { parseSafeIntId } from '@/lib/utils'
 
 type ActionState = {
   errors?: Record<string, string>
   error?: string
 }
 
+/**
+ * Extrae un valor de FormData garantizando que es string.
+ * Retorna null si el valor no es string (ej: File de multipart).
+ */
+function getStringField(formData: FormData, name: string): string | null {
+  const value = formData.get(name)
+  return typeof value === 'string' ? value : null
+}
+
 function validateCliente(formData: FormData) {
-  const nombre = (formData.get('nombre') as string | null)?.trim() ?? ''
-  const apellido = (formData.get('apellido') as string | null)?.trim() ?? ''
-  const email = (formData.get('email') as string | null)?.trim() ?? ''
-  const telefonoRaw = formData.get('telefono') as string | null
+  const nombre = getStringField(formData, 'nombre')?.trim() ?? ''
+  const apellido = getStringField(formData, 'apellido')?.trim() ?? ''
+  const email = getStringField(formData, 'email')?.trim() ?? ''
+  const telefonoRaw = getStringField(formData, 'telefono')
   const telefono = telefonoRaw?.trim() ?? ''
 
   const errors: Record<string, string> = {}
@@ -66,6 +76,7 @@ export async function createCliente(
   }
 
   revalidatePath('/clientes')
+  revalidatePath('/')
   redirect('/clientes')
 }
 
@@ -73,10 +84,10 @@ export async function updateCliente(
   _prevState: ActionState,
   formData: FormData
 ): Promise<ActionState> {
-  const idRaw = formData.get('id') as string | null
-  if (!idRaw || !/^\d+$/.test(idRaw)) return { error: 'ID no válido.' }
+  const idRaw = getStringField(formData, 'id')
+  const id = parseSafeIntId(idRaw)
 
-  const id = Number(idRaw)
+  if (id === null) return { error: 'ID no válido.' }
 
   const { data, errors } = validateCliente(formData)
   if (errors) return { errors }
@@ -103,6 +114,7 @@ export async function updateCliente(
 
   revalidatePath('/clientes')
   revalidatePath(`/clientes/${id}`)
+  revalidatePath('/')
   redirect('/clientes')
 }
 
@@ -110,10 +122,10 @@ export async function deleteCliente(
   _prevState: ActionState,
   formData: FormData
 ): Promise<ActionState> {
-  const idRaw = formData.get('id') as string | null
-  if (!idRaw || !/^\d+$/.test(idRaw)) return { error: 'ID no válido.' }
+  const idRaw = getStringField(formData, 'id')
+  const id = parseSafeIntId(idRaw)
 
-  const id = Number(idRaw)
+  if (id === null) return { error: 'ID no válido.' }
 
   try {
     const count = await prisma.alquiler.count({ where: { clienteId: id } })
@@ -135,5 +147,6 @@ export async function deleteCliente(
   }
 
   revalidatePath('/clientes')
+  revalidatePath('/')
   redirect('/clientes')
 }

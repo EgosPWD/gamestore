@@ -2,7 +2,9 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { prisma } from '@/lib/prisma'
 import Card from '@/components/ui/Card'
+import Badge from '@/components/ui/Badge'
 import DeleteButton from '@/components/clientes/DeleteButton'
+import { parseSafeIntId } from '@/lib/utils'
 
 interface Props {
   params: Promise<{ id: string }>
@@ -10,15 +12,20 @@ interface Props {
 
 export default async function ClienteDetallePage({ params }: Props) {
   const { id } = await params
+  const clienteId = parseSafeIntId(id)
 
-  if (!/^\d+$/.test(id)) {
+  if (clienteId === null) {
     notFound()
   }
 
-  const clienteId = Number(id)
-
   const cliente = await prisma.cliente.findUnique({
     where: { id: clienteId },
+    include: {
+      alquileres: {
+        include: { videojuego: true },
+        orderBy: { fechaAlquiler: 'desc' },
+      },
+    },
   })
 
   if (!cliente) {
@@ -68,6 +75,60 @@ export default async function ClienteDetallePage({ params }: Props) {
           <DeleteButton id={cliente.id} />
         </div>
       </Card>
+
+      {/* Historial de alquileres */}
+      <div className="flex flex-col gap-4">
+        <h2 className="text-xl font-bold text-slate-100">Historial de Alquileres</h2>
+
+        {cliente.alquileres.length === 0 ? (
+          <Card>
+            <p className="text-slate-400">Este cliente no tiene alquileres registrados.</p>
+          </Card>
+        ) : (
+          <Card className="p-0 overflow-hidden">
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm text-left">
+                <thead className="bg-slate-900/50 border-b border-slate-800">
+                  <tr>
+                    <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-400">Videojuego</th>
+                    <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-400">Fecha Alquiler</th>
+                    <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-400">Fecha Devolución</th>
+                    <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-400">Estado</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800">
+                  {cliente.alquileres.map((alquiler) => (
+                    <tr key={alquiler.id} className="hover:bg-slate-800/50">
+                      <td className="px-4 py-3 text-slate-100 font-medium">
+                        <Link
+                          href={`/videojuegos/${alquiler.videojuegoId}`}
+                          className="text-blue-400 hover:text-blue-300"
+                        >
+                          {alquiler.videojuego.titulo}
+                        </Link>
+                      </td>
+                      <td className="px-4 py-3 text-slate-300">
+                        {new Date(alquiler.fechaAlquiler).toLocaleDateString('es-AR')}
+                      </td>
+                      <td className="px-4 py-3 text-slate-300">
+                        {alquiler.fechaDevolucion
+                          ? new Date(alquiler.fechaDevolucion).toLocaleDateString('es-AR')
+                          : '-'}
+                      </td>
+                      <td className="px-4 py-3">
+                        <Badge
+                          text={alquiler.estado}
+                          variant={alquiler.estado === 'ACTIVO' ? 'success' : 'neutral'}
+                        />
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Card>
+        )}
+      </div>
     </div>
   )
 }

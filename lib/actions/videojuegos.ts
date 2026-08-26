@@ -4,19 +4,29 @@ import { Prisma } from '@prisma/client'
 import { prisma } from '@/lib/prisma'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
+import { parseSafeIntId } from '@/lib/utils'
 
 type ActionState = {
   errors?: Record<string, string>
   error?: string
 }
 
+/**
+ * Extrae un valor de FormData garantizando que es string.
+ * Retorna null si el valor no es string (ej: File de multipart).
+ */
+function getStringField(formData: FormData, name: string): string | null {
+  const value = formData.get(name)
+  return typeof value === 'string' ? value : null
+}
+
 function validateVideojuego(formData: FormData) {
-  const titulo = (formData.get('titulo') as string | null)?.trim() ?? ''
-  const genero = (formData.get('genero') as string | null)?.trim() ?? ''
-  const plataforma = (formData.get('plataforma') as string | null)?.trim() ?? ''
-  const anioRaw = formData.get('anio') as string | null
-  const precioRaw = formData.get('precio') as string | null
-  const stockRaw = formData.get('stock') as string | null
+  const titulo = getStringField(formData, 'titulo')?.trim() ?? ''
+  const genero = getStringField(formData, 'genero')?.trim() ?? ''
+  const plataforma = getStringField(formData, 'plataforma')?.trim() ?? ''
+  const anioRaw = getStringField(formData, 'anio')
+  const precioRaw = getStringField(formData, 'precio')
+  const stockRaw = getStringField(formData, 'stock')
 
   const errors: Record<string, string> = {}
 
@@ -81,6 +91,7 @@ export async function createVideojuego(
   }
 
   revalidatePath('/videojuegos')
+  revalidatePath('/')
   redirect('/videojuegos')
 }
 
@@ -88,10 +99,10 @@ export async function updateVideojuego(
   _prevState: ActionState,
   formData: FormData
 ): Promise<ActionState> {
-  const idRaw = formData.get('id') as string | null
-  if (!idRaw || !/^\d+$/.test(idRaw)) return { error: 'ID no válido.' }
+  const idRaw = getStringField(formData, 'id')
+  const id = parseSafeIntId(idRaw)
 
-  const id = Number(idRaw)
+  if (id === null) return { error: 'ID no válido.' }
 
   const { data, errors } = validateVideojuego(formData)
   if (errors) return { errors }
@@ -110,6 +121,7 @@ export async function updateVideojuego(
 
   revalidatePath('/videojuegos')
   revalidatePath(`/videojuegos/${id}`)
+  revalidatePath('/')
   redirect('/videojuegos')
 }
 
@@ -117,10 +129,10 @@ export async function deleteVideojuego(
   _prevState: ActionState,
   formData: FormData
 ): Promise<ActionState> {
-  const idRaw = formData.get('id') as string | null
-  if (!idRaw || !/^\d+$/.test(idRaw)) return { error: 'ID no válido.' }
+  const idRaw = getStringField(formData, 'id')
+  const id = parseSafeIntId(idRaw)
 
-  const id = Number(idRaw)
+  if (id === null) return { error: 'ID no válido.' }
 
   try {
     const count = await prisma.alquiler.count({ where: { videojuegoId: id } })
@@ -142,5 +154,6 @@ export async function deleteVideojuego(
   }
 
   revalidatePath('/videojuegos')
+  revalidatePath('/')
   redirect('/videojuegos')
 }

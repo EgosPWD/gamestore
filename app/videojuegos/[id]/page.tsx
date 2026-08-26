@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { prisma } from '@/lib/prisma'
 import Card from '@/components/ui/Card'
 import DeleteButton from '@/components/videojuegos/DeleteButton'
+import { parseSafeIntId } from '@/lib/utils'
 
 interface Props {
   params: Promise<{ id: string }>
@@ -10,12 +11,11 @@ interface Props {
 
 export default async function VideojuegoDetallePage({ params }: Props) {
   const { id } = await params
+  const videojuegoId = parseSafeIntId(id)
 
-  if (!/^\d+$/.test(id)) {
+  if (videojuegoId === null) {
     notFound()
   }
-
-  const videojuegoId = Number(id)
 
   const videojuego = await prisma.videojuego.findUnique({
     where: { id: videojuegoId },

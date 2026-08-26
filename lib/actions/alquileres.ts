@@ -4,30 +4,31 @@ import { Prisma } from '@prisma/client'
 import { prisma } from '@/lib/prisma'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
+import { parseSafeIntId } from '@/lib/utils'
 
 type ActionState = {
   errors?: Record<string, string>
   error?: string
 }
 
-const INT4_MAX = 2147483647
-
-function validateId(idRaw: string | null): number | null {
-  if (!idRaw || !/^\d+$/.test(idRaw)) return null
-  const id = Number(idRaw)
-  if (!Number.isSafeInteger(id) || id <= 0 || id > INT4_MAX) return null
-  return id
+/**
+ * Extrae un valor de FormData garantizando que es string.
+ * Retorna null si el valor no es string (ej: File de multipart).
+ */
+function getStringField(formData: FormData, name: string): string | null {
+  const value = formData.get(name)
+  return typeof value === 'string' ? value : null
 }
 
 export async function createAlquiler(
   _prevState: ActionState,
   formData: FormData
 ): Promise<ActionState> {
-  const clienteIdRaw = formData.get('clienteId') as string | null
-  const videojuegoIdRaw = formData.get('videojuegoId') as string | null
+  const clienteIdRaw = getStringField(formData, 'clienteId')
+  const videojuegoIdRaw = getStringField(formData, 'videojuegoId')
 
-  const clienteId = validateId(clienteIdRaw)
-  const videojuegoId = validateId(videojuegoIdRaw)
+  const clienteId = parseSafeIntId(clienteIdRaw)
+  const videojuegoId = parseSafeIntId(videojuegoIdRaw)
 
   if (clienteId === null || videojuegoId === null) {
     return { error: 'IDs no válidos.' }
@@ -78,8 +79,8 @@ export async function devolverAlquiler(
   _prevState: ActionState,
   formData: FormData
 ): Promise<ActionState> {
-  const idRaw = formData.get('id') as string | null
-  const id = validateId(idRaw)
+  const idRaw = getStringField(formData, 'id')
+  const id = parseSafeIntId(idRaw)
 
   if (id === null) {
     return { error: 'ID no válido.' }

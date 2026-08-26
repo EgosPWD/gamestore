@@ -4,6 +4,7 @@ import { prisma } from '@/lib/prisma'
 import VideojuegoForm from '@/components/videojuegos/VideojuegoForm'
 import { updateVideojuego } from '@/lib/actions/videojuegos'
 import Card from '@/components/ui/Card'
+import { parseSafeIntId } from '@/lib/utils'
 
 interface Props {
   params: Promise<{ id: string }>
@@ -11,12 +12,11 @@ interface Props {
 
 export default async function EditarVideojuegoPage({ params }: Props) {
   const { id } = await params
+  const videojuegoId = parseSafeIntId(id)
 
-  if (!/^\d+$/.test(id)) {
+  if (videojuegoId === null) {
     notFound()
   }
-
-  const videojuegoId = Number(id)
 
   const videojuego = await prisma.videojuego.findUnique({
     where: { id: videojuegoId },

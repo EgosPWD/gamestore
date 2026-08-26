@@ -4,15 +4,7 @@ import { prisma } from '@/lib/prisma'
 import Card from '@/components/ui/Card'
 import Badge from '@/components/ui/Badge'
 import DevolverButton from '@/components/alquileres/DevolverButton'
-
-const INT4_MAX = 2147483647
-
-function validateId(idRaw: string): number | null {
-  if (!/^\d+$/.test(idRaw)) return null
-  const id = Number(idRaw)
-  if (!Number.isSafeInteger(id) || id <= 0 || id > INT4_MAX) return null
-  return id
-}
+import { parseSafeIntId } from '@/lib/utils'
 
 interface Props {
   params: Promise<{ id: string }>
@@ -20,8 +12,7 @@ interface Props {
 
 export default async function AlquilerDetallePage({ params }: Props) {
   const { id } = await params
-
-  const alquilerId = validateId(id)
+  const alquilerId = parseSafeIntId(id)
 
   if (alquilerId === null) {
     notFound()
