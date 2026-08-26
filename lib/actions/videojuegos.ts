@@ -89,10 +89,9 @@ export async function updateVideojuego(
   formData: FormData
 ): Promise<ActionState> {
   const idRaw = formData.get('id') as string | null
-  if (!idRaw) return { error: 'ID no válido.' }
+  if (!idRaw || !/^\d+$/.test(idRaw)) return { error: 'ID no válido.' }
 
   const id = Number(idRaw)
-  if (isNaN(id)) return { error: 'ID no válido.' }
 
   const { data, errors } = validateVideojuego(formData)
   if (errors) return { errors }
@@ -119,24 +118,25 @@ export async function deleteVideojuego(
   formData: FormData
 ): Promise<ActionState> {
   const idRaw = formData.get('id') as string | null
-  if (!idRaw) return { error: 'ID no válido.' }
+  if (!idRaw || !/^\d+$/.test(idRaw)) return { error: 'ID no válido.' }
 
   const id = Number(idRaw)
-  if (isNaN(id)) return { error: 'ID no válido.' }
-
-  const count = await prisma.alquiler.count({ where: { videojuegoId: id } })
-  if (count > 0) {
-    return { error: 'No se puede eliminar el videojuego porque tiene alquileres asociados.' }
-  }
 
   try {
+    const count = await prisma.alquiler.count({ where: { videojuegoId: id } })
+    if (count > 0) {
+      return { error: 'No se puede eliminar el videojuego porque tiene alquileres asociados.' }
+    }
+
     await prisma.videojuego.delete({ where: { id } })
   } catch (error) {
-    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2025') {
-      return { error: 'Videojuego no encontrado.' }
-    }
     if (error instanceof Prisma.PrismaClientKnownRequestError) {
-      return { error: `Error de base de datos: ${error.message}` }
+      if (error.code === 'P2003') {
+        return { error: 'No se puede eliminar el videojuego porque tiene alquileres asociados.' }
+      }
+      if (error.code === 'P2025') {
+        return { error: 'Videojuego no encontrado.' }
+      }
     }
     return { error: 'Ocurrió un error inesperado al eliminar el videojuego.' }
   }
