@@ -13,10 +13,10 @@ export default async function AlquileresPage() {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold">Alquileres</h1>
+        <h1 className="text-2xl font-bold text-slate-100">Alquileres</h1>
         <Link
           href="/alquileres/nuevo"
-          className="inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium bg-blue-600 text-white hover:bg-blue-700 transition-colors"
+          className="inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-medium bg-blue-600 text-white hover:bg-blue-500 transition-colors"
         >
           Nuevo Alquiler
         </Link>
@@ -24,35 +24,35 @@ export default async function AlquileresPage() {
 
       {alquileres.length === 0 ? (
         <Card>
-          <p className="text-gray-600">No hay alquileres registrados.</p>
+          <p className="text-slate-400">No hay alquileres registrados.</p>
         </Card>
       ) : (
         <Card className="p-0 overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left">
-              <thead className="bg-gray-50 border-b">
+              <thead className="bg-slate-900/50 border-b border-slate-800">
                 <tr>
-                  <th className="px-4 py-3 font-medium text-gray-700">ID</th>
-                  <th className="px-4 py-3 font-medium text-gray-700">Cliente</th>
-                  <th className="px-4 py-3 font-medium text-gray-700">Videojuego</th>
-                  <th className="px-4 py-3 font-medium text-gray-700">Fecha Alquiler</th>
-                  <th className="px-4 py-3 font-medium text-gray-700">Fecha Devolución</th>
-                  <th className="px-4 py-3 font-medium text-gray-700">Estado</th>
-                  <th className="px-4 py-3 font-medium text-gray-700">Acciones</th>
+                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-400">ID</th>
+                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-400">Cliente</th>
+                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-400">Videojuego</th>
+                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-400">Fecha Alquiler</th>
+                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-400">Fecha Devolución</th>
+                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-400">Estado</th>
+                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-400">Acciones</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="divide-y divide-slate-800">
                 {alquileres.map((alquiler) => (
-                  <tr key={alquiler.id} className="border-b last:border-0 hover:bg-gray-50">
-                    <td className="px-4 py-3">{alquiler.id}</td>
-                    <td className="px-4 py-3">
+                  <tr key={alquiler.id} className="hover:bg-slate-800/50">
+                    <td className="px-4 py-3 text-slate-300">{alquiler.id}</td>
+                    <td className="px-4 py-3 text-slate-300">
                       {alquiler.cliente.nombre} {alquiler.cliente.apellido}
                     </td>
-                    <td className="px-4 py-3">{alquiler.videojuego.titulo}</td>
-                    <td className="px-4 py-3">
+                    <td className="px-4 py-3 text-slate-300">{alquiler.videojuego.titulo}</td>
+                    <td className="px-4 py-3 text-slate-300">
                       {new Date(alquiler.fechaAlquiler).toLocaleDateString('es-AR')}
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-4 py-3 text-slate-300">
                       {alquiler.fechaDevolucion
                         ? new Date(alquiler.fechaDevolucion).toLocaleDateString('es-AR')
                         : '-'}
@@ -67,7 +67,7 @@ export default async function AlquileresPage() {
                       <div className="flex gap-2 items-center">
                         <Link
                           href={`/alquileres/${alquiler.id}`}
-                          className="text-blue-600 hover:underline text-sm"
+                          className="text-blue-400 hover:text-blue-300 text-sm"
                         >
                           Ver
                         </Link>

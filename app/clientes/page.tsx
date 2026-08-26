@@ -11,10 +11,10 @@ export default async function ClientesPage() {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold">Clientes</h1>
+        <h1 className="text-2xl font-bold text-slate-100">Clientes</h1>
         <Link
           href="/clientes/nuevo"
-          className="inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium bg-blue-600 text-white hover:bg-blue-700 transition-colors"
+          className="inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-medium bg-blue-600 text-white hover:bg-blue-500 transition-colors"
         >
           Nuevo Cliente
         </Link>
@@ -22,41 +22,41 @@ export default async function ClientesPage() {
 
       {clientes.length === 0 ? (
         <Card>
-          <p className="text-gray-600">No hay clientes registrados.</p>
+          <p className="text-slate-400">No hay clientes registrados.</p>
         </Card>
       ) : (
         <Card className="p-0 overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left">
-              <thead className="bg-gray-50 border-b">
+              <thead className="bg-slate-900/50 border-b border-slate-800">
                 <tr>
-                  <th className="px-4 py-3 font-medium text-gray-700">ID</th>
-                  <th className="px-4 py-3 font-medium text-gray-700">Nombre</th>
-                  <th className="px-4 py-3 font-medium text-gray-700">Apellido</th>
-                  <th className="px-4 py-3 font-medium text-gray-700">Email</th>
-                  <th className="px-4 py-3 font-medium text-gray-700">Teléfono</th>
-                  <th className="px-4 py-3 font-medium text-gray-700">Acciones</th>
+                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-400">ID</th>
+                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-400">Nombre</th>
+                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-400">Apellido</th>
+                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-400">Email</th>
+                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-400">Teléfono</th>
+                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-400">Acciones</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="divide-y divide-slate-800">
                 {clientes.map((cliente) => (
-                  <tr key={cliente.id} className="border-b last:border-0 hover:bg-gray-50">
-                    <td className="px-4 py-3">{cliente.id}</td>
-                    <td className="px-4 py-3 font-medium">{cliente.nombre}</td>
-                    <td className="px-4 py-3">{cliente.apellido}</td>
-                    <td className="px-4 py-3">{cliente.email}</td>
-                    <td className="px-4 py-3">{cliente.telefono ?? '-'}</td>
+                  <tr key={cliente.id} className="hover:bg-slate-800/50">
+                    <td className="px-4 py-3 text-slate-300">{cliente.id}</td>
+                    <td className="px-4 py-3 font-medium text-slate-100">{cliente.nombre}</td>
+                    <td className="px-4 py-3 text-slate-300">{cliente.apellido}</td>
+                    <td className="px-4 py-3 text-slate-300">{cliente.email}</td>
+                    <td className="px-4 py-3 text-slate-300">{cliente.telefono ?? '-'}</td>
                     <td className="px-4 py-3">
                       <div className="flex gap-2 items-center">
                         <Link
                           href={`/clientes/${cliente.id}`}
-                          className="text-blue-600 hover:underline text-sm"
+                          className="text-blue-400 hover:text-blue-300 text-sm"
                         >
                           Ver
                         </Link>
                         <Link
                           href={`/clientes/${cliente.id}/editar`}
-                          className="text-gray-600 hover:underline text-sm"
+                          className="text-slate-400 hover:text-slate-300 text-sm"
                         >
                           Editar
                         </Link>

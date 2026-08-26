@@ -11,10 +11,10 @@ export default async function VideojuegosPage() {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold">Videojuegos</h1>
+        <h1 className="text-2xl font-bold text-slate-100">Videojuegos</h1>
         <Link
           href="/videojuegos/nuevo"
-          className="inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium bg-blue-600 text-white hover:bg-blue-700 transition-colors"
+          className="inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-medium bg-blue-600 text-white hover:bg-blue-500 transition-colors"
         >
           Nuevo Videojuego
         </Link>
@@ -22,45 +22,45 @@ export default async function VideojuegosPage() {
 
       {videojuegos.length === 0 ? (
         <Card>
-          <p className="text-gray-600">No hay videojuegos registrados.</p>
+          <p className="text-slate-400">No hay videojuegos registrados.</p>
         </Card>
       ) : (
         <Card className="p-0 overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left">
-              <thead className="bg-gray-50 border-b">
+              <thead className="bg-slate-900/50 border-b border-slate-800">
                 <tr>
-                  <th className="px-4 py-3 font-medium text-gray-700">ID</th>
-                  <th className="px-4 py-3 font-medium text-gray-700">Título</th>
-                  <th className="px-4 py-3 font-medium text-gray-700">Género</th>
-                  <th className="px-4 py-3 font-medium text-gray-700">Plataforma</th>
-                  <th className="px-4 py-3 font-medium text-gray-700">Año</th>
-                  <th className="px-4 py-3 font-medium text-gray-700">Precio</th>
-                  <th className="px-4 py-3 font-medium text-gray-700">Stock</th>
-                  <th className="px-4 py-3 font-medium text-gray-700">Acciones</th>
+                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-400">ID</th>
+                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-400">Título</th>
+                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-400">Género</th>
+                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-400">Plataforma</th>
+                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-400">Año</th>
+                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-400">Precio</th>
+                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-400">Stock</th>
+                  <th className="px-4 py-3 font-medium text-xs uppercase tracking-wider text-slate-400">Acciones</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="divide-y divide-slate-800">
                 {videojuegos.map((vj) => (
-                  <tr key={vj.id} className="border-b last:border-0 hover:bg-gray-50">
-                    <td className="px-4 py-3">{vj.id}</td>
-                    <td className="px-4 py-3 font-medium">{vj.titulo}</td>
-                    <td className="px-4 py-3">{vj.genero}</td>
-                    <td className="px-4 py-3">{vj.plataforma}</td>
-                    <td className="px-4 py-3">{vj.anio}</td>
-                    <td className="px-4 py-3">${vj.precio.toFixed(2)}</td>
-                    <td className="px-4 py-3">{vj.stock}</td>
+                  <tr key={vj.id} className="hover:bg-slate-800/50">
+                    <td className="px-4 py-3 text-slate-300">{vj.id}</td>
+                    <td className="px-4 py-3 font-medium text-slate-100">{vj.titulo}</td>
+                    <td className="px-4 py-3 text-slate-300">{vj.genero}</td>
+                    <td className="px-4 py-3 text-slate-300">{vj.plataforma}</td>
+                    <td className="px-4 py-3 text-slate-300">{vj.anio}</td>
+                    <td className="px-4 py-3 text-slate-300">${vj.precio.toFixed(2)}</td>
+                    <td className="px-4 py-3 text-slate-300">{vj.stock}</td>
                     <td className="px-4 py-3">
                       <div className="flex gap-2 items-center">
                         <Link
                           href={`/videojuegos/${vj.id}`}
-                          className="text-blue-600 hover:underline text-sm"
+                          className="text-blue-400 hover:text-blue-300 text-sm"
                         >
                           Ver
                         </Link>
                         <Link
                           href={`/videojuegos/${vj.id}/editar`}
-                          className="text-gray-600 hover:underline text-sm"
+                          className="text-slate-400 hover:text-slate-300 text-sm"
                         >
                           Editar
                         </Link>

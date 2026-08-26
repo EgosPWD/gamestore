@@ -18,19 +18,19 @@ export default async function NuevoAlquilerPage() {
     return (
       <div className="flex flex-col gap-6">
         <div className="flex items-center justify-between">
-          <h1 className="text-2xl font-bold">Nuevo Alquiler</h1>
+          <h1 className="text-2xl font-bold text-slate-100">Nuevo Alquiler</h1>
           <Link
             href="/alquileres"
-            className="inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium bg-gray-200 text-gray-800 hover:bg-gray-300 transition-colors"
+            className="inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition-colors"
           >
             Volver
           </Link>
         </div>
         <Card>
-          <p className="text-gray-600">No hay videojuegos disponibles para alquilar.</p>
+          <p className="text-slate-400">No hay videojuegos disponibles para alquilar.</p>
           <Link
             href="/alquileres"
-            className="inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium bg-blue-600 text-white hover:bg-blue-700 transition-colors mt-4"
+            className="inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-medium bg-blue-600 text-white hover:bg-blue-500 transition-colors mt-4"
           >
             Volver a Alquileres
           </Link>
@@ -42,10 +42,10 @@ export default async function NuevoAlquilerPage() {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold">Nuevo Alquiler</h1>
+        <h1 className="text-2xl font-bold text-slate-100">Nuevo Alquiler</h1>
         <Link
           href="/alquileres"
-          className="inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium bg-gray-200 text-gray-800 hover:bg-gray-300 transition-colors"
+          className="inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition-colors"
         >
           Volver
         </Link>
